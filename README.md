@@ -1,13 +1,13 @@
 # Motif 27: Company Profile
 
-Company-profile website for **Motif 27**, a creative event organizer based in Mataram, Lombok, working across Indonesia. Built as a Laravel 13 Blade frontend with Tailwind CSS and Alpine.js.
+Company-profile website for **Motif 27**, a creative event organizer based in Mataram, Lombok, working across Indonesia. Built as a Laravel 13 application (Blade, server-side rendering) with Tailwind CSS and Alpine.js.
 
 ## Requirements
 
 - PHP 8.3+
 - Composer
 - Node.js 20+ and npm
-- SQLite (bundled with PHP) for WhatsApp lead clicks
+- SQLite for local development, or MySQL 8 for production. The database is only used for WhatsApp lead clicks.
 
 ## Setup
 
@@ -29,6 +29,28 @@ Set the lead dashboard credentials in `.env`:
 LEADS_USER=admin
 LEADS_PASSWORD=
 ```
+
+## Database
+
+Local development uses SQLite by default. Production on the VPS should use MySQL 8:
+
+```sh
+cp .env.production.example .env
+# fill DB_PASSWORD and LEADS_PASSWORD
+php artisan key:generate --force
+php artisan migrate --force
+```
+
+Create the database and user:
+
+```sql
+CREATE DATABASE motif27 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'motif27'@'127.0.0.1' IDENTIFIED BY 'your-password';
+GRANT ALL PRIVILEGES ON motif27.* TO 'motif27'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+The site copy and albums are static PHP arrays. Only the `whatsapp_leads` table is written at runtime.
 
 ## Commands
 

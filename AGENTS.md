@@ -5,7 +5,7 @@ Company-profile site for **Motif 27**, a national creative event organizer based
 ## Stack
 
 - Laravel 13.x (PHP 8.3–8.5), Blade, Vite 8, Tailwind CSS v4, Alpine.js.
-- **SQLite for WhatsApp lead clicks only.** Content is still static PHP data; there is no auth system beyond HTTP Basic Auth on the lead dashboard.
+- **Database only for WhatsApp lead clicks.** Local development uses SQLite; production uses MySQL 8. Content is still static PHP data; there is no auth system beyond HTTP Basic Auth on the lead dashboard.
 - Bilingual: Indonesian at `/`, English at `/en`. UI strings live in `lang/{id,en}/site.php`.
 
 ## Commands
